@@ -18,3 +18,19 @@ tags:
   - observer
 tier: free
 requiredApiVersion: '>=0.19.0'
+main: dist/index.js
+downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.0/rastro-gitlab-0.1.0.tladdon
+releaseDate: '2026-12-13'
+changelog:
+  - Release 0.1.0
+packages:
+  - version: 0.1.0
+    requiredApiVersion: '>=0.19.0'
+    releaseDate: '2026-12-13'
+    downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.0/rastro-gitlab-0.1.0.tladdon
+    sha256: a97af90d7b045118b0ca7c7b20f8a313106c6854dd3778971e5632fc0bcc8b35
+    size: 520288
+    changelog:
+      - Release 0.1.0
+sha256: a97af90d7b045118b0ca7c7b20f8a313106c6854dd3778971e5632fc0bcc8b35
+size: 520288
