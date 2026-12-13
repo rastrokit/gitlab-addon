@@ -16,7 +16,7 @@ import {
 import { GitLabRestService, normalizeGitLabBaseUrl } from './gitlab-rest'
 
 const PROFILE_ID = 'gitlab-instance'
-const PROVIDER_ID = 'rastro-gitlab'
+const PROVIDER_ID = 'rastrokit-gitlab'
 
 const credentialFieldGroups: AddonSettingsGroup[] = [
   {

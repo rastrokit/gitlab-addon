@@ -116,7 +116,7 @@ jobs:
           VERSION: ${{ steps.release_check.outputs.version }}
           TAG_NAME: ${{ steps.release_check.outputs.tag }}
         run: |
-          DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}/rastro-gitlab-${VERSION}.tladdon"
+          DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}/rastrokit-gitlab-${VERSION}.tladdon"
           yarn build
           yarn sync:manifest
           yarn pkg --download-url "$DOWNLOAD_URL"
@@ -161,7 +161,7 @@ jobs:
         run: |
           MANIFEST_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${TAG_NAME}/manifest.yaml"
           PAYLOAD=$(jq -n \
-            --arg addonId 'rastro-gitlab' \
+            --arg addonId 'rastrokit-gitlab' \
             --arg manifestUrl "$MANIFEST_URL" \
             '{addonId: $addonId, manifestUrl: $manifestUrl}')
 
