@@ -110,16 +110,25 @@ jobs:
             *) cat "$RUNNER_TEMP/gitlab-release.json"; exit 1 ;;
           esac
 
-      - name: Package addon using the SDK
+      - name: Build addon for release
+        if: steps.changesets.outputs.hasChangesets == 'false' && steps.release_check.outputs.exists == 'false'
+        run: |
+          yarn build
+          yarn sync:manifest
+
+      - name: Sign and package addon using the SDK
         if: steps.changesets.outputs.hasChangesets == 'false' && steps.release_check.outputs.exists == 'false'
         env:
           VERSION: ${{ steps.release_check.outputs.version }}
           TAG_NAME: ${{ steps.release_check.outputs.tag }}
+          RASTRO_CATALOG_SIGNING_KEY: ${{ secrets.RASTRO_CATALOG_SIGNING_KEY }}
+          RASTRO_CATALOG_KEY_ID: cat-2026-01
         run: |
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}/rastrokit-gitlab-${VERSION}.tladdon"
-          yarn build
-          yarn sync:manifest
-          yarn pkg --download-url "$DOWNLOAD_URL"
+          : "${RASTRO_CATALOG_SIGNING_KEY:?Configure the catalog signing key before releasing}"
+          yarn pkg --download-url "$DOWNLOAD_URL" --tier free
+          unset RASTRO_CATALOG_SIGNING_KEY
+          test -s "rastrokit-gitlab-${VERSION}.tladdon.manifest.json"
           yarn validate
 
       - name: Commit generated manifest
