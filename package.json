@@ -2,7 +2,7 @@
   "name": "@rastrokit/gitlab-addon",
   "version": "0.1.2",
   "private": true,
-  "description": "Conector oficial GitLab para Code Review multi-conexÃ£o, pipelines de CI e rastreamento passivo no Observar.",
+  "description": "Conector oficial GitLab para Code Review multi-conexão, pipelines de CI e rastreamento passivo no Observar.",
   "author": "Rastro <no-reply@rastrokit.dev>",
   "license": "Apache-2.0",
   "type": "module",
