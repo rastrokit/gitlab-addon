@@ -1,5 +1,11 @@
 # @rastrokit/gitlab-addon
 
+## 0.1.3
+
+### Patch Changes
+
+- 874d892: Restore Portuguese accents in the addon descriptions shown in the catalog.
+
 ## 0.1.2
 
 ### Patch Changes
