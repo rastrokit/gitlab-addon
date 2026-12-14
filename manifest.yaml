@@ -6,8 +6,8 @@ capabilities:
   - codeReview
   - observer
 author: Rastro
-shortDescription: Code Review multi-conexão, pipelines de CI e atividade do usuário para GitLab self-hosted e GitLab.com.
-description: Conecta múltiplas instâncias e contas GitLab ao Rastro, alimenta a tela nativa de Code Review e o cache local RxDB sem N+1 e extrai eventos retroativos do usuário (abertura, comentários, aprovações, merges e pipelines) para o Observar.
+shortDescription: Code Review multi-conexÃ£o, pipelines de CI e atividade do usuÃ¡rio para GitLab self-hosted e GitLab.com.
+description: Conecta mÃºltiplas instÃ¢ncias e contas GitLab ao Rastro, alimenta a tela nativa de Code Review e o cache local RxDB sem N+1 e extrai eventos retroativos do usuÃ¡rio (abertura, comentÃ¡rios, aprovaÃ§Ãµes, merges e pipelines) para o Observar.
 iconUrl: https://raw.githubusercontent.com/rastrokit/gitlab-addon/main/src/icon.png
 sourceUrl: https://github.com/rastrokit/gitlab-addon
 homepage: https://github.com/rastrokit/gitlab-addon#readme
@@ -19,13 +19,13 @@ tags:
 tier: free
 main: dist/index.js
 downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.0/rastrokit-gitlab-0.1.0.tladdon
-requiredApiVersion: '>=0.19.0'
+requiredApiVersion: '>=0.20.0'
 releaseDate: '2026-12-13'
 changelog:
   - Release 0.1.0
 packages:
   - version: 0.1.0
-    requiredApiVersion: '>=0.19.0'
+    requiredApiVersion: '>=0.20.0'
     releaseDate: '2026-12-13'
     downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.0/rastrokit-gitlab-0.1.0.tladdon
     sha256: 2c7fea44eb0b7e4b12c0062a1bd44368dc6eabbcc9a5656b96035089166ab9f3
