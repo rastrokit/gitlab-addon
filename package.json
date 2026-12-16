@@ -1,6 +1,6 @@
 {
   "name": "@rastrokit/gitlab-addon",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Conector oficial GitLab para Code Review multi-conexão, pipelines de CI e rastreamento passivo no Observar.",
   "author": "Rastro <no-reply@rastrokit.dev>",

@@ -1,5 +1,11 @@
 # @rastrokit/gitlab-addon
 
+## 0.1.4
+
+### Patch Changes
+
+- 38edcd8: Update @rastrokit/sdk dependency to ^0.21.0.
+
 ## 0.1.3
 
 ### Patch Changes
