@@ -1,5 +1,11 @@
 # @rastrokit/gitlab-addon
 
+## 0.1.6
+
+### Patch Changes
+
+- 4936038: Cache and deduplicate in-flight pending todos requests with a 45s TTL and resolve multi-connection observer lookups concurrently.
+
 ## 0.1.5
 
 ### Patch Changes
