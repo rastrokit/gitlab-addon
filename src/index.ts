@@ -240,30 +240,32 @@ export class GitLabAddon implements IAddon {
             })
           }
 
-          const allPending: GitLabPendingTodoSummary[] = []
-          for (const conn of connected) {
-            let label = 'GitLab'
-            if (conn.identity?.displayName) {
-              label = conn.identity.displayName
-            }
+          const perConnection = await Promise.all(
+            connected.map(async (conn) => {
+              let label = 'GitLab'
+              if (conn.identity?.displayName) {
+                label = conn.identity.displayName
+              }
 
-            const resolved = await this.readConnectionConfig(context, {
-              workspaceId: scope.workspaceId,
-              connectionInstanceId: conn.connectionInstanceId,
-              connectionLabel: label,
-              providerId: PROVIDER_ID,
-            })
-            if (resolved.isFailure()) continue
+              const resolved = await this.readConnectionConfig(context, {
+                workspaceId: scope.workspaceId,
+                connectionInstanceId: conn.connectionInstanceId,
+                connectionLabel: label,
+                providerId: PROVIDER_ID,
+              })
+              if (resolved.isFailure()) return []
 
-            const pendingRes = await rest.listObserverPendingTodos(
-              resolved.success.apiUrl,
-              resolved.success.token,
-              label,
-            )
-            if (pendingRes.isSuccess()) {
-              allPending.push(...pendingRes.success)
-            }
-          }
+              const pendingRes = await rest.listObserverPendingTodos(
+                resolved.success.apiUrl,
+                resolved.success.token,
+                label,
+              )
+              if (pendingRes.isFailure()) return []
+
+              return pendingRes.success
+            }),
+          )
+          const allPending: GitLabPendingTodoSummary[] = perConnection.flat()
 
           allPending.sort((a, b) => {
             if (a.priority !== b.priority) return a.priority - b.priority

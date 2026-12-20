@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 import type {
   AddonObserverTimelineItem,
   CodeReviewActivityEventDTO,
@@ -146,6 +148,16 @@ function buildHeaders(token: string): Record<string, string> {
 }
 
 export class GitLabRestService {
+  private static readonly PENDING_TODOS_CACHE_TTL_MS = 45_000
+  private readonly pendingTodosCache = new Map<
+    string,
+    { expiresAt: number; value: GitLabPendingTodoSummary[] }
+  >()
+  private readonly inFlightPendingTodos = new Map<
+    string,
+    Promise<Either<AppError, GitLabPendingTodoSummary[]>>
+  >()
+
   constructor(private readonly http: IHttpClient) {}
 
   async getCurrentUser(
@@ -372,20 +384,48 @@ export class GitLabRestService {
     const base = normalizeGitLabBaseUrl(rawBaseUrl)
     if (base.isFailure()) return base.forwardFailure()
 
-    const url = `${base.success}/api/v4/todos?state=pending&per_page=50`
-    const res = await this.http.get<JsonValue[]>(url, {
-      headers: buildHeaders(token),
-      responseValidator: isJsonArray,
-    })
-    if (res.isFailure()) return res.forwardFailure()
+    const tokenDigest = createHash('sha256').update(token).digest('hex')
+    const cacheKey = `${base.success}|${tokenDigest}|${connectionLabel}`
+    const cached = this.pendingTodosCache.get(cacheKey)
 
-    const summaries: GitLabPendingTodoSummary[] = []
-    for (const raw of res.success) {
-      const mapped = mapGitLabPendingTodoToOperationalItem(raw, connectionLabel)
-      if (mapped) summaries.push(mapped)
+    if (cached !== undefined && Date.now() < cached.expiresAt) {
+      return Either.success(cached.value)
     }
 
-    return Either.success(summaries)
+    const pending = this.inFlightPendingTodos.get(cacheKey)
+    if (pending !== undefined) return pending
+
+    const url = `${base.success}/api/v4/todos?state=pending&per_page=50`
+    const request = (async (): Promise<
+      Either<AppError, GitLabPendingTodoSummary[]>
+    > => {
+      const res = await this.http.get<JsonValue[]>(url, {
+        headers: buildHeaders(token),
+        responseValidator: isJsonArray,
+      })
+      if (res.isFailure()) return res.forwardFailure()
+
+      const summaries: GitLabPendingTodoSummary[] = []
+
+      for (const raw of res.success) {
+        const mapped = mapGitLabPendingTodoToOperationalItem(
+          raw,
+          connectionLabel,
+        )
+        if (mapped) summaries.push(mapped)
+      }
+
+      this.pendingTodosCache.set(cacheKey, {
+        expiresAt: Date.now() + GitLabRestService.PENDING_TODOS_CACHE_TTL_MS,
+        value: summaries,
+      })
+      return Either.success(summaries)
+    })().finally(() => {
+      this.inFlightPendingTodos.delete(cacheKey)
+    })
+
+    this.inFlightPendingTodos.set(cacheKey, request)
+    return request
   }
 
   async listReviewItems(
