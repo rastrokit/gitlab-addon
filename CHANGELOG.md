@@ -1,5 +1,11 @@
 # @rastrokit/gitlab-addon
 
+## 0.1.7
+
+### Patch Changes
+
+- 3f33ea4: Update `@rastrokit/sdk` to `^0.23.0` and `requiredApiVersion` to `>=0.23.0`.
+
 ## 0.1.6
 
 ### Patch Changes
