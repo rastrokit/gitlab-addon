@@ -1,6 +1,6 @@
 id: rastrokit-gitlab
 name: GitLab
-version: 0.1.6
+version: 0.1.7
 capabilities:
   - auth
   - codeReview
@@ -18,16 +18,24 @@ tags:
   - observer
 tier: free
 main: dist/index.js
-downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.6/rastrokit-gitlab-0.1.6.tladdon
+downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.7/rastrokit-gitlab-0.1.7.tladdon
 requiredApiVersion: '>=0.23.0'
-releaseDate: '2026-12-20'
+releaseDate: '2026-12-30'
 changelog:
   - Release 0.1.0
 packages:
+  - version: 0.1.7
+    requiredApiVersion: '>=0.23.0'
+    releaseDate: '2026-12-30'
+    downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.7/rastrokit-gitlab-0.1.7.tladdon
+    sha256: cd1b9ee4153aa74847600dd08bb199ffcbd72fa8f86247df25cf686818f35851
+    size: 548885
+    changelog:
+      - Release 0.1.0
   - version: 0.1.6
+    downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.6/rastrokit-gitlab-0.1.6.tladdon
     requiredApiVersion: '>=0.22.0'
     releaseDate: '2026-12-20'
-    downloadUrl: https://github.com/rastrokit/gitlab-addon/releases/download/v0.1.6/rastrokit-gitlab-0.1.6.tladdon
     sha256: a7dec4c5b248e0fcce0d06db2bed8148e976ebbc4910c5ceeaad0722f77ac5f6
     size: 523291
     changelog:
@@ -80,5 +88,5 @@ packages:
     size: 520291
     changelog:
       - Release 0.1.0
-sha256: a7dec4c5b248e0fcce0d06db2bed8148e976ebbc4910c5ceeaad0722f77ac5f6
-size: 523291
+sha256: cd1b9ee4153aa74847600dd08bb199ffcbd72fa8f86247df25cf686818f35851
+size: 548885
