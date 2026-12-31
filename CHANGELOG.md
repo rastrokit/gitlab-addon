@@ -1,5 +1,11 @@
 # @rastrokit/gitlab-addon
 
+## 0.1.8
+
+### Patch Changes
+
+- 65644f1: Fix corrupted accented text in the addon catalog descriptions.
+
 ## 0.1.7
 
 ### Patch Changes
