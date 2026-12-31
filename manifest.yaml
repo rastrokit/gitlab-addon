@@ -6,8 +6,8 @@ capabilities:
   - codeReview
   - observer
 author: Rastro
-shortDescription: Code Review multi-conexÃ£o, pipelines de CI e atividade do usuÃ¡rio para GitLab self-hosted e GitLab.com.
-description: Conecta mÃºltiplas instÃ¢ncias e contas GitLab ao Rastro, alimenta a tela nativa de Code Review e o cache local RxDB sem N+1 e extrai eventos retroativos do usuÃ¡rio (abertura, comentÃ¡rios, aprovaÃ§Ãµes, merges e pipelines) para o Observar.
+shortDescription: Code Review multi-conexão, pipelines de CI e atividade do usuário para GitLab self-hosted e GitLab.com.
+description: Conecta múltiplas instâncias e contas GitLab ao Rastro, alimenta a tela nativa de Code Review e o cache local RxDB sem N+1 e extrai eventos retroativos do usuário (abertura, comentários, aprovações, merges e pipelines) para o Observar.
 iconUrl: https://raw.githubusercontent.com/rastrokit/gitlab-addon/main/src/icon.png
 sourceUrl: https://github.com/rastrokit/gitlab-addon
 homepage: https://github.com/rastrokit/gitlab-addon#readme
